@@ -30,10 +30,23 @@ class FieldService {
   }
 
   async getFields(query) {
-    const { page = 1, limit = 25, entityType } = query;
+    const { page = 1, limit = 25, entityType, search = '' } = query;
     const offset = (page - 1) * limit;
 
-    const whereClause = entityType ? { entityType } : {};
+    const { Op } = require('sequelize');
+    const searchClause = search
+      ? {
+          [Op.or]: [
+            { name: { [Op.like]: `%${search}%` } },
+            { label: { [Op.like]: `%${search}%` } },
+            { description: { [Op.like]: `%${search}%` } },
+          ]
+        }
+      : {};
+
+    const whereClause = entityType 
+      ? { entityType, ...searchClause } 
+      : searchClause;
 
     const { rows, count } = await fieldRepository.findAndCountAll({
       where: whereClause,

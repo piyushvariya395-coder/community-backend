@@ -28,6 +28,12 @@ const memberTypeRoutes = require('./routes/memberType.routes');
 const roleRoutes = require('./routes/role.routes');
 const tabRoutes = require('./routes/tab.routes');
 const chatbotRoutes = require('./routes/chatbot.routes');
+const memberStatusApprovalRoutes = require('./routes/memberStatusApproval.routes');
+const blogRoutes = require('./routes/blog.routes');
+const userRoutes = require('./routes/user.routes');
+const designationRoutes = require('./routes/designation.routes');
+const besanuTemplateRoutes = require('./routes/besanuTemplate.routes');
+const bookRoutes = require('./routes/book.routes');
 
 
 app.use('/api/v1/auth', authRoutes);
@@ -42,6 +48,12 @@ app.use('/api/v1/member-types', memberTypeRoutes);
 app.use('/api/v1/roles', roleRoutes);
 app.use('/api/v1/tabs', tabRoutes);
 app.use('/api/v1/chatbot', chatbotRoutes);
+app.use('/api/v1/member-status-approvals', memberStatusApprovalRoutes);
+app.use('/api/v1/blogs', blogRoutes);
+app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/designations', designationRoutes);
+app.use('/api/v1/besanu-templates', besanuTemplateRoutes);
+app.use('/api/v1/books', bookRoutes);
 
 
 module.exports = app;

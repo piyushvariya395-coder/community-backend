@@ -14,6 +14,11 @@ const Transaction = require('../models/transaction.model');
 const Role = require('../models/role.model');
 const Tab = require('../models/tab.model');
 const RolePermission = require('../models/rolePermission.model');
+const MemberStatusApproval = require('../models/memberStatusApproval.model');
+const Blog = require('../models/blog.model');
+const Designation = require('../models/designation.model');
+const BesanuTemplate = require('../models/besanuTemplate.model');
+const Book = require('../models/book.model');
 // Define associations here to avoid circular dependencies
 Field.hasMany(FieldOption, { foreignKey: 'fieldId', as: 'options', onDelete: 'CASCADE' });
 FieldOption.belongsTo(Field, { foreignKey: 'fieldId' });
@@ -30,6 +35,8 @@ MemberCustomField.belongsTo(Field, { foreignKey: 'fieldId', as: 'field' });
 // Member associations to Category and Type
 Member.belongsTo(MembershipCategory, { foreignKey: 'membershipCategoryId', as: 'membershipCategory' });
 Member.belongsTo(MemberType, { foreignKey: 'memberTypeId', as: 'memberType' });
+Member.hasMany(MemberStatusApproval, { foreignKey: 'memberId', as: 'statusApprovals', onDelete: 'SET NULL' });
+MemberStatusApproval.belongsTo(Member, { foreignKey: 'memberId', as: 'member' });
 
 // Subscription associations
 Member.hasMany(Subscription, { foreignKey: 'memberId', as: 'subscriptions', onDelete: 'CASCADE' });
@@ -58,6 +65,9 @@ BusinessCustomField.belongsTo(Field, { foreignKey: 'fieldId', as: 'businessField
 // Role & Permission Associations
 User.belongsTo(Role, { foreignKey: 'roleId', as: 'role' });
 Role.hasMany(User, { foreignKey: 'roleId', as: 'users' });
+
+Designation.belongsTo(Role, { foreignKey: 'roleId', as: 'role' });
+Role.hasMany(Designation, { foreignKey: 'roleId', as: 'designations' });
 
 Role.hasMany(RolePermission, { foreignKey: 'roleId', as: 'permissions', onDelete: 'CASCADE' });
 RolePermission.belongsTo(Role, { foreignKey: 'roleId', as: 'role' });

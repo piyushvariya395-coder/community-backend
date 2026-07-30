@@ -40,6 +40,12 @@ const seedData = async () => {
       { id: 7, name: 'Membership Categories', path: '/admin/membership-categories', parentId: 5, displayOrder: 2 },
       { id: 8, name: 'Member Types', path: '/admin/member-types', parentId: 5, displayOrder: 3 },
       { id: 9, name: 'Roles', path: '/admin/roles', parentId: 5, displayOrder: 4 }, // new tab for role management
+      { id: 10, name: 'Member Status Approval', path: '/admin/member-status-approvals', parentId: 5, displayOrder: 5 },
+      { id: 11, name: 'Blog', path: '/admin/blogs', parentId: 5, displayOrder: 6 },
+      { id: 12, name: 'User', path: '/admin/users', parentId: 5, displayOrder: 7 },
+      { id: 13, name: 'Designation', path: '/admin/designations', parentId: 5, displayOrder: 8 },
+      { id: 14, name: 'Besanu Template', path: '/admin/besanu-templates', parentId: 5, displayOrder: 9 },
+      { id: 15, name: 'Book', path: '/admin/books', parentId: 5, displayOrder: 10 },
     ];
 
     for (const tab of subTabs) {

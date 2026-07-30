@@ -21,9 +21,15 @@ const storage = multer.diskStorage({
     let folder = 'uploads/';
     if (entity === 'member') folder += 'members';
     else if (entity === 'business') folder += 'businesses';
+    else if (entity === 'blogs' || entity === 'blog') folder += 'blogs';
     else folder += 'misc';
     
-    cb(null, path.join(__dirname, '..', '..', folder));
+    const targetDir = path.join(__dirname, '..', '..', folder);
+    if (!fs.existsSync(targetDir)) {
+      fs.mkdirSync(targetDir, { recursive: true });
+    }
+    
+    cb(null, targetDir);
   },
   filename: (req, file, cb) => {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);

@@ -24,6 +24,31 @@ const User = sequelize.define('User', {
     type: DataTypes.INTEGER,
     allowNull: false,
   },
+  userName: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  address: {
+    type: DataTypes.TEXT,
+    allowNull: true,
+  },
+  mobile: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  alternativeMobile: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  image: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  status: {
+    type: DataTypes.ENUM('Active', 'Inactive'),
+    defaultValue: 'Active',
+    allowNull: false,
+  },
   createdBy: {
     type: DataTypes.STRING,
     allowNull: true,

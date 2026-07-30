@@ -4,7 +4,10 @@ class UploadService {
       throw new Error('No file uploaded');
     }
 
-    const folder = entity === 'member' ? 'members' : entity === 'business' ? 'businesses' : 'misc';
+    let folder = 'misc';
+    if (entity === 'member') folder = 'members';
+    else if (entity === 'business') folder = 'businesses';
+    else if (entity === 'blogs' || entity === 'blog') folder = 'blogs';
 
     if (file) {
       return { url: `/uploads/${folder}/${file.filename}` };

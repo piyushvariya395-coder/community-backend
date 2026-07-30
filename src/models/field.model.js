@@ -17,13 +17,17 @@ const Field = sequelize.define('Field', {
     allowNull: false,
   },
   type: {
-    type: DataTypes.ENUM('dropdown', 'radio', 'checkbox', 'text', 'textarea', 'richtext', 'email', 'number', 'mobile', 'multiselect', 'tagging'),
+    type: DataTypes.ENUM('dropdown', 'radio', 'checkbox', 'text', 'textarea', 'richtext', 'email', 'number', 'mobile', 'multiselect', 'tagging', 'date', 'camera', 'radiobutton', 'file', 'datetime'),
     allowNull: false,
   },
   entityType: {
     type: DataTypes.ENUM('Member', 'Business', 'FamilyMember'),
     allowNull: false,
     defaultValue: 'Member',
+  },
+  description: {
+    type: DataTypes.TEXT,
+    allowNull: true,
   },
   createdBy: {
     type: DataTypes.STRING,
